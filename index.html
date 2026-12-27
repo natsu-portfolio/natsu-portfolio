@@ -1002,65 +1002,52 @@ section {
 }
 
 /* ===== 料金 ===== */
-#price,
-#pricing {
-  background: var(--cream-mid);
+#pricing { background: var(--cream-mid); }
+#pricing .pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin: 1rem 0 1.3rem;
 }
-.pricing-card {
+#pricing .pricing-card {
   background: var(--white);
-  border-radius: var(--radius-lg);
-  padding: 2rem 1.5rem;
-  box-shadow: 0 6px 28px var(--shadow);
-  text-align: center;
-  max-width: 560px;
-  margin: 0 auto;
-  border: 3px solid var(--green);  /* ← 深緑 */
-  border-radius: var(--radius-md);
   border: 1px solid #ddd;
   border-top: 4px solid var(--green);
+  border-radius: var(--radius-md);
+  box-shadow: 0 6px 28px var(--shadow);
+  padding: 1.65rem clamp(1rem, 2.6vw, 1.8rem);
 }
-.pricing-card .btn-cta {
-  display: inline-block;
-  margin-top: 1.8rem;
-}
-.pricing-plan {
-  font-size: 0.75rem;
+#pricing .pricing-plan {
+  text-align: center;
+  font-size: clamp(.92rem, 3.8vw, 1.05rem);
+  color: #306b4d;
   font-weight: 700;
-  letter-spacing: 0.1em;
-  color: var(--green);
-  margin-bottom: 0.6rem;
-  text-transform: uppercase;
 }
-.pricing-price {
-  font-family: 'Noto Serif JP', serif;
-  font-size: clamp(2rem, 8vw, 2.8rem);
-  font-weight: 700;
+#pricing .pricing-price {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  font: 700 clamp(2rem, 6vw, 2.6rem)/1.3 'Noto Serif JP', serif;
   color: var(--text);
-  line-height: 1.1;
+  margin: .55rem 0 1rem;
 }
-.pricing-unit {
-  font-size: 0.8rem;
-  color: var(--text-light);
-  margin-bottom: 1rem;
+#pricing .pricing-price small { font-size: .5em; margin-left: .12em; }
+#pricing .pricing-price span { font-size: .72em; line-height: 1.8056; }
+#pricing .pricing-lead {
+  border-top: 1px solid var(--cream-dark);
+  padding-top: 1rem;
+  margin-bottom: .55rem;
+  font-weight: 700;
+  font-size: .97rem;
 }
-.pricing-divider {
-  height: 1px;
-  background: var(--cream-dark);
-  margin: 1.2rem 0;
+#pricing ul { list-style: disc; padding-left: 1.25em; color: var(--text-mid); font-size: .94rem; line-height: 1.95; }
+#pricing li::marker { color: var(--green); }
+#pricing .pricing-note { font-size: .95rem; color: var(--text); line-height: 1.6; }
+#pricing .pricing-note p { margin: 0; padding-left: 1.3em; text-indent: -1.3em; line-height: inherit; }
+#pricing .pricing-action { text-align: center; margin-top: .45rem; }
+@media (max-width: 740px) {
+  #pricing .pricing-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
 }
-.pricing-desc {
-  font-size: 0.97rem;
-  color: var(--text-mid);
-  line-height: 1.85;
-  text-align: left;
-}
-.pricing-note {
-  font-size: 0.85rem;
-  color: var(--text-light);
-  margin-top: 0.8rem;
-  text-align: left;
-}
-
 /* ===== フッター ===== */
 footer {
   background: var(--text);
@@ -1877,22 +1864,15 @@ footer {
         </div>
       </div>
       <div class="about-text">社会経験30年。
-物販・行政・教育・建築・小売・経理・校正など、
-さまざまな業界と現場に関わってきました。
+文書管理の仕事から始まり、事務・経理・データ集計・紙文書の電子化・資料作成など、幅広い実務経験を重ねてきました。
 
-現在は、家族との生活とも両立しながら、
-業務整理や仕組み化のサポートに取り組んでいます。
+現在は、物販チームの運営（仕入れ・在庫／発送管理・スタッフ育成・マニュアル作成・報酬精算など）のほか、アンケート集計や校正、資料作成・図解デザインを行っています。
 
-共通して大切にしているのは、
-相手に伝わる形に分解し、
-一緒に整理しながら進めていくことです。
-
-「分かりやすい」「相談しやすい」「話しやすい」と
-言っていただくことが多く、
-安心して任せてもらえる関係づくりを大切にしています。</div>
+扱うものやツールは変わっても、「整理して、人が使いやすい状態にする」ことを心がけています。</div>
       <div>
         <div class="exp-title" style="font-size:0.8rem;margin-bottom:0.7rem">得意なこと</div>
         <div class="skill-tags">
+          <span class="skill-tag">🔍 リサーチ・情報収集</span>
           <span class="skill-tag">📁 データ整理</span>
           <span class="skill-tag">🔧 業務の仕組み化</span>
           <span class="skill-tag">📋 わかりやすく伝える力</span>
@@ -2045,10 +2025,9 @@ footer {
         <div class="flow-content">
           <div class="flow-title">
             <div class="flow-icon-wrap">📝</div>
-            お問い合わせフォームからご相談</div>
+            お問い合わせ</div>
           <div class="flow-note">
-            どんな小さなことでもお気軽に。<br>
-            「何から頼めばいいか分からない」でも大丈夫です。</div>
+            お問い合わせフォームより、お気軽にご相談ください。</div>
         </div>
       </div>
       <div class="flow-step">
@@ -2059,10 +2038,9 @@ footer {
         <div class="flow-content">
           <div class="flow-title">
             <div class="flow-icon-wrap">📅</div>
-            内容を確認し、ヒアリング日程を調整</div>
+            内容確認・日程調整</div>
           <div class="flow-note">
-            1〜2営業日以内にご返信します。<br>
-            日程はご都合に合わせて調整可能です。</div>
+            ご相談内容を確認し、1〜2営業日以内にご返信します。</div>
         </div>
       </div>
       <div class="flow-step">
@@ -2073,9 +2051,9 @@ footer {
         <div class="flow-content">
           <div class="flow-title">
             <div class="flow-icon-wrap">💬</div>
-            現状やご希望をヒアリング</div>
+            ヒアリング</div>
           <div class="flow-note">
-            オンライン（Zoom / Meet等）または文章ベースで対応可能です。</div>
+            現状や、ご希望を伺います。オンライン（Zoom / Meet等）または文章でのやり取りも可能です。</div>
         </div>
       </div>
       <div class="flow-step">
@@ -2086,9 +2064,9 @@ footer {
         <div class="flow-content">
           <div class="flow-title">
             <div class="flow-icon-wrap">📋</div>
-            サポート内容・進め方をご提案</div>
+            ご提案・お見積り</div>
           <div class="flow-note">
-            ご状況に合わせて、無理のない進め方をご提案します。</div>
+            サポート内容や進め方、料金をご提案します。</div>
         </div>
       </div>
       <div class="flow-step">
@@ -2099,9 +2077,9 @@ footer {
         <div class="flow-content">
           <div class="flow-title">
             <div class="flow-icon-wrap">✅</div>
-            ご確認後、サポート開始</div>
+            サポート開始</div>
           <div class="flow-note">
-            進めながら都度調整できます。いつでもご相談ください。</div>
+            内容・料金にご納得いただいたうえで、作業を開始します。</div>
         </div>
       </div>
     </div>
@@ -2113,17 +2091,36 @@ footer {
   <div class="inner">
     <span class="sec-label">Pricing</span>
     <h2 class="sec-title">料金プラン</h2>
-    <div class="pricing-card">
-      <div class="pricing-plan">業務整理・仕組み化サポート</div>
-      <div class="pricing-price">¥30,000<span style="font-size:1rem;color:var(--text-light)">〜</span></div>
-      <div class="pricing-unit"></div>
-      <div class="pricing-divider"></div>
-      <div class="pricing-desc">散らかった情報・業務・導線を整理し、<br>「伝わる・回る状態」に整えるサポートです。<br>
-        現状やお困りごとを伺いながら、必要な形に整えていきます。</div>
-      <div class="pricing-note">※ 内容をお伺いし、対応範囲を確認した上でお見積りいたします。</div>
-      <a href="#contact-point" class="btn-cta">
-        無料で相談する
-      </a>
+    <div class="pricing-grid">
+      <article class="pricing-card">
+        <h3 class="pricing-plan">スポットサポート</h3>
+        <p class="pricing-price">¥5,000<small>〜</small></p>
+        <p class="pricing-lead">「ここだけお願いしたい」方へ</p>
+        <ul>
+          <li>Excelでのデータ入力・集計</li>
+          <li>既存資料の修正や校正</li>
+          <li>既存マニュアルの修正や校正</li>
+          <li>単発の事務作業</li>
+        </ul>
+      </article>
+      <article class="pricing-card">
+        <h3 class="pricing-plan">オーダーメイドサポート</h3>
+        <p class="pricing-price"><span>個別お見積り</span></p>
+        <p class="pricing-lead">「何から頼めばいい？」と迷う方へ</p>
+        <ul>
+          <li>Excel管理表の設計・作成</li>
+          <li>資料の構成・図解・デザイン</li>
+          <li>ヒアリング・マニュアル作成</li>
+          <li>複数の事務作業をまとめてサポート</li>
+        </ul>
+      </article>
+    </div>
+    <div class="pricing-note">
+      <p>※ ご依頼内容と作業範囲を確認のうえ、お見積りいたします。</p>
+      <p>※ 追加・変更で料金が変わる場合は、事前にご相談します。</p>
+    </div>
+    <div class="pricing-action">
+      <a href="#contact-point" class="btn-cta">無料で相談する</a>
     </div>
   </div>
 </section>
